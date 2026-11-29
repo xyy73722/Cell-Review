@@ -1,6 +1,6 @@
 # Cell Review
 
-**[Cell Review Documentation](https://xyy73722.github.io/Cell-Review/)**
+## Read the Documentation at [https://xyy73722.github.io/Cell-Review/](https://xyy73722.github.io/Cell-Review/)
 
 A Windows desktop app for aligning two or more calcium-imaging sessions and manually matching their cell ROIs. It opens with an empty workspace. The interface is in English.
 
