@@ -1,0 +1,640 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Official documentation for Cell Review, a Windows application for aligning calcium-imaging sessions and reviewing ROI correspondence.">
+  <title>Cell Review Documentation</title>
+  <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgdmlld0JveD0iMTAgMTIgMzAgMzAiPgogIDx0aXRsZT5DZWxsIFJldmlldzwvdGl0bGU+CiAgPHJlY3QgeD0iMTAiIHk9IjEyIiB3aWR0aD0iMzAiIGhlaWdodD0iMzAiIHJ4PSI0LjgiIGZpbGw9IiNmYWZhZmEiLz4KICA8ZyBmaWxsPSJub25lIiBzdHJva2U9IiM5OTFmMjAiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIxLjQiPgogICAgPHBhdGggZD0iTTM0LjcgMjMuN3YtNC4xcTAtMi45LTIuOS0yLjlIMTcuNHEtMyAwLTMgM3YxNC4xcTAgMyAzIDNoNy40Ii8+CiAgICA8cGF0aCBkPSJNMTUuMSAxOC4xYzUuOCAxLjUgMTIuMyAyLjUgMTkuNSAzLjlNMTUuMSAxOC4ybDguNiAxOC40Ii8+CiAgICA8cGF0aCBkPSJNMjEuNSAxNi45Yy4yIDQuMi0yIDcuNC03LjEgNy45TTI3LjEgMTYuOWMuOCA0LjQtMS45IDcuMy01LjUgMTEuNC0xLjYgMS44LTQuMiAyLjctNy4yIDIuOCIvPgogIDwvZz4KICA8cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiMzMzMiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiCiAgICAgICAgZD0iTTM1IDI1LjhoLTQuNmMtMS42IDAtMi43LjktMi43IDIuMyAwIDEuMi45IDEuOSAyLjQgMi41bDIuOCAxLjFjMS40LjUgMi4xIDEuNCAyLjEgMi42IDAgMS40LTEuMiAyLjMtMi45IDIuM2gtNS4xIi8+Cjwvc3ZnPgo=" type="image/svg+xml">
+  <style>
+:root {
+  color-scheme: light;
+  --paper: #fbfdfb;
+  --ink: #182c27;
+  --muted: #50665e;
+  --accent: #17684f;
+  --accent-dark: #104937;
+  --line: #dce8e1;
+  --wash: #eaf3ed;
+  --header: #15372d;
+  font: 16px/1.65 Inter, "Segoe UI", sans-serif;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--paper); color: var(--ink); }
+a { color: var(--accent); text-underline-offset: 0.19em; }
+a:hover { color: var(--accent-dark); }
+a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid #2b9975; outline-offset: 3px; }
+button, input { font: inherit; }
+button { cursor: pointer; }
+.sr-only, .skip-link:not(:focus) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip-link:focus { position: fixed; top: 8px; left: 8px; padding: 8px 14px; background: #fff; z-index: 20; }
+.site-header { position: sticky; top: 0; z-index: 4; background: var(--header); color: #fff; }
+.header-inner { display: flex; align-items: center; gap: 14px; justify-content: space-between; min-height: 67px; max-width: 1520px; margin: auto; padding: 0 34px; }
+.brand, .brand > span, .header-actions, .search-trigger { display: flex; align-items: center; gap: 11px; }
+.brand { color: #fff; text-decoration: none; font-size: 1.16rem; font-weight: 700; white-space: nowrap; letter-spacing: -0.02em; }
+.brand:hover, .repo-link:hover { color: #d0eee0; }
+.brand img { border-radius: 7px; }
+.brand-divider { border-left: 1px solid #6c9585; height: 19px; margin: 0 3px; }
+.brand small { color: #d8e8e0; font-size: .86rem; font-weight: 500; letter-spacing: .01em; }
+.header-actions { gap: 20px; }
+.repo-link { color: #fff; font-size: .92rem; font-weight: 600; text-decoration: none; }
+.search-trigger { background: #28493f; border: 1px solid #62847a; color: #fff; border-radius: 7px; min-width: 218px; padding: 7px 10px; font-size: .9rem; }
+.search-trigger:hover { background: #36594d; }
+.search-trigger kbd { margin-left: auto; background: #1d3c32; color: #eaf6ee; border-color: #63847a; font-size: .75rem; }
+.magnifier { flex: 0 0 auto; width: 13px; height: 13px; border: 1.7px solid currentColor; border-radius: 50%; position: relative; margin-right: 4px; }
+.magnifier::after { content: ""; position: absolute; width: 6px; height: 1.7px; background: currentColor; right: -5px; bottom: -2px; transform: rotate(45deg); }
+.menu-toggle { background: transparent; border: 1px solid #62847a; color: #fff; border-radius: 6px; padding: 3px 8px; }
+.layout { display: grid; grid-template-columns: 218px minmax(0, 1fr) 175px; gap: clamp(22px, 3vw, 54px); margin: 0 auto; max-width: 1520px; padding: 34px 34px 0; align-items: start; }
+.sidebar, .toc { position: sticky; top: 101px; max-height: calc(100vh - 111px); overflow: auto; }
+.sidebar { border-right: 1px solid var(--line); padding: 0 18px 12px 0; }
+.release { display: flex; justify-content: space-between; align-items: center; gap: 10px; text-decoration: none; border-bottom: 1px solid var(--line); padding: 6px 9px 14px; margin-bottom: 12px; font-size: .87rem; color: var(--muted); }
+.release strong { color: var(--accent); font: 600 .83rem/1.3 "Cascadia Code", Consolas, monospace; background: var(--wash); border: 1px solid var(--line); padding: 3px 6px; border-radius: 4px; }
+.nav-link { display: block; padding: 5px 10px; color: var(--muted); text-decoration: none; border-radius: 5px; font-size: .91rem; border-left: 2px solid transparent; }
+.nav-link:hover { color: var(--accent-dark); background: #f0f5f1; }
+.nav-link[aria-current="page"] { border-color: var(--accent); background: var(--wash); color: var(--accent-dark); font-weight: 700; }
+.nav-label { margin: 18px 0 4px; padding-left: 11px; color: var(--ink); font-size: .82rem; font-weight: 700; }
+main { min-width: 0; }
+article { max-width: 900px; }
+article:not(#home) { padding-bottom: 12px; }
+article h1 { margin: 4px 0 15px; font-size: clamp(2.25rem, 4.2vw, 3.25rem); line-height: 1.1; letter-spacing: -0.045em; }
+h2, h3, article, main { scroll-margin-top: 88px; }
+h2 { margin: 1.55em 0 .4em; font-size: 1.52rem; line-height: 1.3; letter-spacing: -.02em; }
+h3 { margin: 1.35em 0 .35em; font-size: 1.15rem; }
+p { margin: .75em 0; }
+li { margin: .34em 0; }
+.breadcrumb { margin: 0 0 10px; color: var(--accent); font-size: .86rem; font-weight: 600; }
+.intro { font-size: 1.09rem; color: var(--muted); }
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .92fr); gap: clamp(18px, 2.3vw, 32px); align-items: center; border: 1px solid #dce9e1; padding: clamp(18px, 2.5vw, 36px); background: #edf5ef; border-radius: 12px; min-height: 246px; }
+.hero h1 { margin: 1px 0 8px; font-size: clamp(2.35rem, 4.2vw, 3.75rem); }
+.hero-description { margin: .43em 0 1.2em; font-size: clamp(1rem, 1.45vw, 1.2rem); color: #3a574c; line-height: 1.48; max-width: 29ch; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.button { border: 1px solid #b8d0c2; padding: 6px 11px; border-radius: 6px; text-decoration: none; font-weight: 650; font-size: .88rem; white-space: nowrap; }
+.primary { background: var(--accent-dark); color: #fff; border-color: var(--accent-dark); }
+.primary:hover { background: var(--accent); color: #fff; }
+.secondary { background: #fff; color: var(--accent-dark); }
+.secondary:hover { background: #edf5ef; }
+.hero-figure { border: 1px solid #254b3f; border-radius: 9px; background: #0a1f19; color: #e8f5ee; margin: 0; overflow: hidden; }
+.hero-figure canvas { display: block; width: 100%; height: auto; }
+.hero-figure figcaption { display: flex; justify-content: center; flex-wrap: wrap; gap: 4px 14px; padding: 5px 4px; border-top: 1px solid #2b463e; font-size: .78rem; }
+.hero-figure figcaption span { white-space: nowrap; }
+.dot { display: inline-block; width: .5rem; height: .5rem; margin-right: 2px; border-radius: 50%; }
+.red { background: #ff6256; }
+.green { background: #6ee39c; }
+.white { background: #fff; }
+.hero + .intro { margin-top: 20px; }
+.workflow { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+.workflow a { border: 1px solid var(--line); border-radius: 7px; background: #fff; padding: 11px 14px; text-decoration: none; }
+.workflow a:hover { border-color: #70a991; background: #f5faf6; }
+.workflow strong, .workflow span { display: block; }
+.workflow span { color: var(--muted); font-size: .9rem; line-height: 1.5; margin-top: 2px; }
+.toc { border-left: 1px solid var(--line); padding: 0 0 8px 13px; color: var(--muted); font-size: .86rem; }
+.toc strong { color: var(--ink); }
+.toc ul { list-style: none; padding: 0; margin: 7px 0; }
+.toc a { display: block; line-height: 1.42; color: var(--muted); text-decoration: none; padding: 3px 0; }
+.toc a:hover { color: var(--accent); text-decoration: underline; }
+.toc .nested { padding-left: 11px; }
+code, kbd { font-family: "Cascadia Code", Consolas, monospace; font-size: .88em; }
+code { color: #164d3c; background: #eaf2ed; border-radius: 4px; padding: .07em .3em; overflow-wrap: anywhere; }
+kbd { border: 1px solid #c8d8ce; padding: .08em .28em; border-radius: 4px; background: #f2f6f3; color: #2f493f; white-space: nowrap; }
+pre { background: #112b23; color: #f0f7f2; border-radius: 7px; padding: 15px 17px; overflow: auto; line-height: 1.55; }
+pre code { color: inherit; padding: 0; background: transparent; }
+.callout { padding: 14px 16px; margin: 17px 0; border-radius: 5px; border-left: 3px solid var(--accent); background: var(--wash); }
+.callout p { margin: 4px 0 0; }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; margin: 12px 0; }
+th, td { padding: 9px 12px; border: 1px solid var(--line); vertical-align: top; text-align: left; }
+th { background: #eaf3ed; }
+.statuses { display: flex; flex-wrap: wrap; gap: 8px; }
+.statuses span { border-radius: 4px; padding: 2px 9px; font-size: .875rem; font-weight: 650; }
+.confirmed { background: #dff3e5; color: #175431; }
+.pending { background: #ecefee; color: #42554d; }
+.unmatched { background: #fce5e3; color: #852b27; }
+.suggested { background: #fff0c5; color: #634711; }
+.content-footer { display: flex; gap: 15px; border-top: 1px solid var(--line); margin-top: 32px; padding: 16px 0 30px; font-size: .875rem; }
+dialog { width: min(620px, calc(100% - 24px)); max-height: min(650px,80vh); margin: min(13vh,100px) auto auto; padding: 0; border: 1px solid #b9cec2; border-radius: 9px; color: var(--ink); background: #fff; box-shadow: 0 20px 70px #0c251c40; }
+dialog::backdrop { background: #0e231a8c; }
+.search-box { display: flex; gap: 13px; align-items: center; padding: 12px 16px; border-bottom: 1px solid var(--line); }
+.search-box input { flex: 1; min-width: 0; border: 0; padding: 5px; color: var(--ink); }
+.search-box button { border: 1px solid var(--line); padding: 1px 8px; border-radius: 4px; background: var(--paper); color: var(--muted); }
+#search-summary { padding: 0 16px; color: var(--muted); font-size: .88rem; }
+#search-results { padding: 0 9px 9px; }
+.search-result { display: block; text-decoration: none; border-top: 1px solid var(--line); padding: 8px; border-radius: 4px; }
+.search-result:hover, .search-result:focus-visible { background: var(--wash); }
+.search-result strong, .search-result small { display: block; }
+.search-result small { color: var(--muted); font-size: .82rem; }
+@media (max-width: 1150px) {
+  .layout { grid-template-columns: 190px minmax(0,1fr); }
+  .toc { display: none; }
+}
+@media (min-width: 781px) { .menu-toggle { display: none; } }
+@media (max-width: 780px) {
+  .header-inner { padding: 0 15px; min-height: 60px; justify-content: flex-start; }
+  .header-actions { margin-left: auto; gap: 12px; }
+  .brand small, .brand-divider, .search-trigger kbd { display: none; }
+  .search-trigger { min-width: 0; padding: 6px 9px; }
+  .layout { display: block; padding: 20px 16px 0; }
+  .sidebar { position: static; margin-bottom: 20px; max-height: none; padding: 0 0 15px; border: 0; border-bottom: 1px solid var(--line); }
+  .js .sidebar:not(.is-open) { display: none; }
+}
+@media (max-width: 520px) {
+  .hero { grid-template-columns: 1fr; }
+  .hero-figure { max-width: 360px; }
+  .workflow { grid-template-columns: 1fr; }
+  .brand { gap: 6px; }
+  .brand img { width: 25px; height: 25px; }
+  .header-inner { gap: 8px; }
+  .search-trigger > span:nth-child(2) { font-size: 0; }
+  .search-trigger { padding: 8px; }
+}
+@media print {
+  .site-header, .sidebar, .toc, .content-footer { display: none !important; }
+  .layout { display: block; padding: 0; }
+}
+
+  </style>
+
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <button type="button" id="menu-toggle" class="menu-toggle" aria-controls="sidebar" aria-expanded="false" hidden>☰ <span class="sr-only">Documentation menu</span></button>
+      <a class="brand" href="#home"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgdmlld0JveD0iMTAgMTIgMzAgMzAiPgogIDx0aXRsZT5DZWxsIFJldmlldzwvdGl0bGU+CiAgPHJlY3QgeD0iMTAiIHk9IjEyIiB3aWR0aD0iMzAiIGhlaWdodD0iMzAiIHJ4PSI0LjgiIGZpbGw9IiNmYWZhZmEiLz4KICA8ZyBmaWxsPSJub25lIiBzdHJva2U9IiM5OTFmMjAiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIxLjQiPgogICAgPHBhdGggZD0iTTM0LjcgMjMuN3YtNC4xcTAtMi45LTIuOS0yLjlIMTcuNHEtMyAwLTMgM3YxNC4xcTAgMyAzIDNoNy40Ii8+CiAgICA8cGF0aCBkPSJNMTUuMSAxOC4xYzUuOCAxLjUgMTIuMyAyLjUgMTkuNSAzLjlNMTUuMSAxOC4ybDguNiAxOC40Ii8+CiAgICA8cGF0aCBkPSJNMjEuNSAxNi45Yy4yIDQuMi0yIDcuNC03LjEgNy45TTI3LjEgMTYuOWMuOCA0LjQtMS45IDcuMy01LjUgMTEuNC0xLjYgMS44LTQuMiAyLjctNy4yIDIuOCIvPgogIDwvZz4KICA8cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiMzMzMiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiCiAgICAgICAgZD0iTTM1IDI1LjhoLTQuNmMtMS42IDAtMi43LjktMi43IDIuMyAwIDEuMi45IDEuOSAyLjQgMi41bDIuOCAxLjFjMS40LjUgMi4xIDEuNCAyLjEgMi42IDAgMS40LTEuMiAyLjMtMi45IDIuM2gtNS4xIi8+Cjwvc3ZnPgo=" width="32" height="32" alt=""><span>Cell Review<span class="brand-divider"></span><small>Documentation</small></span></a>
+      <div class="header-actions">
+        <button type="button" class="search-trigger" id="search-open" aria-label="Search docs" aria-keyshortcuts="Control+K Meta+K" hidden><span class="magnifier" aria-hidden="true"></span><span>Search docs</span><kbd>Ctrl K</kbd></button>
+        <a class="repo-link" href="https://github.com/xyy73722/Cell-Review">GitHub</a>
+      </div>
+    </div>
+  </header>
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <a class="release" href="https://github.com/xyy73722/Cell-Review/releases/tag/v0.2.0"><span>Release</span><strong>v0.2.0</strong></a>
+      <nav aria-label="Documentation">
+        <a class="nav-link" href="#home">Overview</a>
+        <p class="nav-label">Get started</p>
+        <a class="nav-link" href="#installation">Installation</a>
+        <a class="nav-link" href="#inputs">Prepare Suite2p inputs</a>
+        <p class="nav-label">User guide</p>
+        <a class="nav-link" href="#alignment">Image alignment</a>
+        <a class="nav-link" href="#pair-review">Pair review</a>
+        <a class="nav-link" href="#multi-session">Multiple sessions</a>
+        <a class="nav-link" href="#outputs">Save and export</a>
+        <p class="nav-label">Reference</p>
+        <a class="nav-link" href="#track2p">Track2p inputs</a>
+        <a class="nav-link" href="#roi-reference">ROI data and numbering</a>
+        <a class="nav-link" href="#faq">FAQ</a>
+        <a class="nav-link" href="#development">Development</a>
+        <a class="nav-link" href="#changelog">Changelog</a>
+      </nav>
+    </aside>
+    <main id="content" tabindex="-1">
+      <article id="home" data-page>
+        <div class="hero">
+          <div class="hero-copy">
+            <p class="breadcrumb">Documentation / Overview</p>
+            <h1>Cell Review</h1>
+            <p class="hero-description">Align calcium-imaging sessions and review cell matches across recordings.</p>
+            <div class="hero-actions">
+              <a class="button primary" href="#installation">Get started</a>
+              <a class="button secondary" href="https://github.com/xyy73722/Cell-Review/releases/tag/v0.2.0">Download for Windows</a>
+            </div>
+          </div>
+          <figure class="hero-figure">
+            <canvas id="roi-preview" width="600" height="385" role="img" aria-label="Illustration of overlapping red reference and green moving cell footprints, with a confirmed pair shown in white."></canvas>
+            <figcaption><span><i class="dot red"></i> Reference</span><span><i class="dot green"></i> Moving</span><span><i class="dot white"></i> Confirmed</span></figcaption>
+          </figure>
+        </div>
+        <p class="intro">Cell Review is a Windows desktop application for manually aligning images and confirming ROI correspondences. Use one Suite2p <code>Fall.mat</code> per session and export your decisions as a CellReg-style MATLAB file.</p>
+        <h2 id="workflow">Review workflow</h2>
+        <div class="workflow">
+          <a href="#inputs"><strong>Prepare inputs</strong><span>Use the Suite2p output for the same imaging plane in each session.</span></a>
+          <a href="#alignment"><strong>Align the images</strong><span>Compare the ROI overlays and adjust translation, rotation and flips.</span></a>
+          <a href="#pair-review"><strong>Confirm cell pairs</strong><span>Inspect the overlay and fluorescence traces, then accept or reopen matches.</span></a>
+          <a href="#outputs"><strong>Save and export</strong><span>Save editable progress and write a MAT file with the confirmed matches.</span></a>
+        </div>
+        <h2 id="review-series">Review a series</h2>
+        <p>Keep Session 1 fixed and add recordings with <strong>Next Session…</strong>. The export includes a complete-match matrix for cells confirmed throughout the series. See <a href="#multi-session">Multiple sessions</a>.</p>
+      </article>
+
+      <article id="installation" data-page>
+        <p class="breadcrumb">Documentation / Get started</p>
+        <h1>Installation</h1>
+        <p class="intro">The portable Windows x64 release includes the runtime. Download the ZIP and extract the whole directory before launching.</p>
+        <h2 id="install-steps">Download and launch</h2>
+        <ol>
+          <li>Download <a href="https://github.com/xyy73722/Cell-Review/releases/download/v0.2.0/Cell-Review-v0.2.0-Windows-x64.zip">Cell-Review-v0.2.0-Windows-x64.zip</a> from the release.</li>
+          <li>Use Windows <strong>Extract All</strong> to unpack it into a writable local folder.</li>
+          <li>Open the extracted <strong>Cell Review</strong> folder and double-click <strong>Cell Review.exe</strong>. Keep the executable and its <code>_internal</code> folder together.</li>
+        </ol>
+        <div class="callout"><strong>First launch</strong><p>The English interface opens with <strong>No sessions loaded</strong>. Choose <strong>Select Sessions…</strong> to start or <strong>Open Progress</strong> to resume.</p></div>
+        <h2 id="sharing">Share the application</h2>
+        <p>Share the original release ZIP. A used installation folder can contain prepared session data and personal settings. The matching source archive and checksums are on the <a href="https://github.com/xyy73722/Cell-Review/releases/tag/v0.2.0">v0.2.0 release page</a>.</p>
+      </article>
+
+      <article id="inputs" data-page>
+        <p class="breadcrumb">Documentation / Get started</p>
+        <h1>Prepare Suite2p inputs</h1>
+        <p class="intro">Each session is loaded from one <code>Fall.mat</code> for the imaging plane you want to review.</p>
+        <h2 id="export-fall">Export Fall.mat from Suite2p</h2>
+        <ol>
+          <li>Run Suite2p with MATLAB output enabled (<code>save_mat = True</code>).</li>
+          <li>If you curate cell labels in the Suite2p GUI, use its File menu to save the updated labels to <code>Fall.mat</code>.</li>
+          <li>Copy the file from the appropriate plane folder, such as <code>suite2p/plane0/Fall.mat</code>, to a separate input folder for each session. You can also select the original plane folder directly.</li>
+        </ol>
+        <pre><code>input/
+  day1/Fall.mat
+  day4/Fall.mat
+  day8/Fall.mat</code></pre>
+        <p>See <a href="https://suite2p.readthedocs.io/en/latest/outputs/#matlab-output">Suite2p’s MATLAB output documentation</a>.</p>
+        <h2 id="load-sessions">Load the first pair</h2>
+        <p>Choose <strong>Select Sessions…</strong>. Set <code>day1</code> as Session 1, the fixed red reference, and <code>day4</code> as Session 2, the moving green layer. Browse to folders containing <code>Fall.mat</code> or paste each file’s full path, then click <strong>Load Pair</strong>. Add <code>day8</code> later with <strong>Next Session…</strong>.</p>
+        <h2 id="input-fields">Fields used by Cell Review</h2>
+        <div class="table-wrap"><table><thead><tr><th>Field</th><th>Use</th></tr></thead><tbody>
+          <tr><td><code>ops.meanImg</code></td><td>Mean image for the field of view.</td></tr>
+          <tr><td><code>ops.meanImgE</code></td><td>Enhanced mean image when available.</td></tr>
+          <tr><td><code>stat</code>, <code>iscell</code></td><td>ROI coordinates, weights, merge information and cell labels.</td></tr>
+          <tr><td><code>F</code></td><td>Raw fluorescence for traces and Track2p export.</td></tr>
+        </tbody></table></div>
+        <p>A single <code>Fall.mat</code> supplies the images, ROI footprints and fluorescence. See <a href="#roi-reference">ROI data and numbering</a> for filtering and index conventions.</p>
+      </article>
+
+      <article id="alignment" data-page>
+        <p class="breadcrumb">Documentation / User guide</p>
+        <h1>Image alignment</h1>
+        <h2 id="alignment-display">Inspect the overlay</h2>
+        <p><strong>ROI footprints only</strong> displays the red and green footprints on black. Overlapping contributions appear yellow or orange. Use the display selector for the raw or enhanced mean image and the blend slider to inspect either layer on its own. <strong>Fit View</strong> restores the field of view.</p>
+        <h2 id="alignment-transform">Transform the moving layer</h2>
+        <ul>
+          <li>Drag a green ROI to shift the moving image, or enter horizontal and vertical offsets. Positive offsets move it right and down.</li>
+          <li>Enter a positive rotation angle to rotate clockwise. With <strong>Set Rotation Center</strong>, pick a pivot on the overlay. The adjacent <strong>Reset</strong> returns the pivot to the moving image’s geometric center and preserves its placement.</li>
+          <li>Use <strong>Flip Horizontally</strong> or <strong>Flip Vertically</strong> to reflect the moving image along its own axes.</li>
+        </ul>
+        <h2 id="canvas-controls">Navigate the canvas</h2>
+        <p>Scroll to zoom. Left-drag black background to pan the canvas. In Alignment, <kbd>Ctrl</kbd>+<kbd>Z</kbd> undoes the latest transform or canvas movement.</p>
+      </article>
+
+      <article id="pair-review" data-page>
+        <p class="breadcrumb">Documentation / User guide</p>
+        <h1>Pair review</h1>
+        <h2 id="select-pair">Select and confirm a pair</h2>
+        <ol>
+          <li>Click a red reference ROI, then click the green moving ROI. Animated dashed outlines identify both selections. Click a different red ROI to switch it. Use <kbd>Shift</kbd>+click to select red where the layers overlap.</li>
+          <li>Press <kbd>Enter</kbd> or click <strong>Confirm Pair</strong>. Both footprints turn white. One moving ROI can be confirmed to one reference ROI.</li>
+          <li>To undo a specific pair, right-click either white footprint or select its row and click <strong>Reopen ROI</strong>. Press <kbd>Ctrl</kbd>+<kbd>Z</kbd> to undo the latest review decision.</li>
+        </ol>
+        <p>Use <strong>Unmatched</strong> when a reference ROI has no counterpart. <strong>Next Pending</strong> skips a row while keeping it pending. You can also use <strong>Side by side</strong> or choose a moving ROI by number.</p>
+        <h2 id="suggestions">Review candidates</h2>
+        <p><strong>Suggest Matches</strong> proposes a one-to-one assignment from transformed centroid distance and binary-mask overlap. <strong>Load CellReg Matches</strong> reads an existing CellReg result when available. In the standard <code>cellreg/footprints</code> layout, the app looks in the ordered pair folder for a <code>cellRegistered_&lt;timestamp&gt;.mat</code> file. These actions replace pending suggestions and preserve reviewed decisions. You can regenerate suggestions after changing the transform.</p>
+        <p>Click a <strong>Suggested</strong> row to inspect both ROIs. Press <kbd>Enter</kbd> to confirm it and move to the next suggestion.</p>
+        <div class="statuses" aria-label="Review status colors"><span class="confirmed">Confirmed</span><span class="pending">Pending</span><span class="unmatched">Unmatched</span><span class="suggested">Suggested</span></div>
+        <h2 id="fluorescence">Inspect fluorescence traces</h2>
+        <p>Below the canvas, the selected reference ROI appears in red and the moving ROI in green. Each plot shows the original ROI’s raw <code>F</code> and its own fluorescence scale. The horizontal axis uses session-local frame numbers.</p>
+        <ul>
+          <li>Scroll over either trace to zoom both to the same frame range.</li>
+          <li>Left-drag horizontally to pan. Double-click to show the full session again.</li>
+          <li>Switch ROIs to compare the same range, or drag the divider to resize the panels.</li>
+        </ul>
+      </article>
+
+      <article id="multi-session" data-page>
+        <p class="breadcrumb">Documentation / User guide</p>
+        <h1>Multiple sessions</h1>
+        <p class="intro">Session 1 stays fixed. Each later session has its own alignment and its own set of review decisions.</p>
+        <h2 id="add-session">Add and revisit sessions</h2>
+        <ol>
+          <li>Review the initial pair, or open an existing two-session progress file.</li>
+          <li>Click <strong>Next Session…</strong> and select the next <code>Fall.mat</code>. The app saves the series and marks unconfirmed ROIs in the preceding round as unmatched.</li>
+          <li>Align and review the new green layer. Use the session selector to revisit an earlier review.</li>
+        </ol>
+        <h2 id="template-visibility">Show reference ROIs after a gap</h2>
+        <p>The red footprint layer initially shows template ROIs confirmed in every preceding round. Select <strong>Show Hidden Reference ROIs</strong> to look for cells with earlier gaps. Those cells still have gaps in subsequent rounds and stay hidden by default. The green layer includes all current-session ROIs, and the mean image shows the full field of view.</p>
+        <h2 id="series-export">Read the series export</h2>
+        <p>Use <strong>Finish Review and Export MAT</strong>. The exported <code>cell_to_index_map</code> has one row per Session 1 ROI and one column per session in <code>session_names</code> order. A zero indicates a missing match. <code>cell_to_index_map_complete</code> contains the rows with a confirmed match in every session. <code>moving_to_reference_matrices(:,:,k)</code> maps Session <code>k+1</code> into Session 1 coordinates.</p>
+      </article>
+
+      <article id="outputs" data-page>
+        <p class="breadcrumb">Documentation / User guide</p>
+        <h1>Save and export</h1>
+        <h2 id="output-folder">Choose an output folder</h2>
+        <p>Click <strong>Choose Folder…</strong> to open the native Windows folder picker. You can also paste a path directly into <strong>Output folder</strong> and press <kbd>Enter</kbd>, or click <strong>Paste Path</strong>.</p>
+        <h2 id="save-progress">Save and reopen progress</h2>
+        <p>Click <strong>Save Progress</strong> or press <kbd>Ctrl</kbd>+<kbd>S</kbd> in either tab. The app writes a new <code>manual_&lt;timestamp&gt;</code> folder under the selected output folder. To resume, click <strong>Open Progress</strong> and paste the full <code>session.json</code> path in the Windows file dialog’s file-name field. Keep the original input paths and prepared session data available when resuming.</p>
+        <h2 id="mat-export">Export a CellReg-style MAT file</h2>
+        <p>Click <strong>Finish Review and Export MAT</strong>. A new <code>cellreg_final_&lt;timestamp&gt;</code> subfolder contains the MAT file, progress and alignment preview. The export treats unresolved decisions as unmatched.</p>
+        <div class="table-wrap"><table><thead><tr><th>File</th><th>Contents</th></tr></thead><tbody>
+          <tr><td><code>cellRegistered_manual.mat</code></td><td>Confirmed matches in a CellReg-style structure.</td></tr>
+          <tr><td><code>session.json</code></td><td>Editable progress from before finalization, including any pending rows and suggestions.</td></tr>
+          <tr><td><code>session_final.json</code></td><td>Final review state with remaining pending rows recorded as unmatched.</td></tr>
+          <tr><td><code>confirmed_matches.csv</code>, <code>review_status.csv</code></td><td>Pair-review tables of confirmed matches and all reference ROI decisions.</td></tr>
+          <tr><td><code>manual_aligned_index.mat</code></td><td>Two-session list of confirmed pairs in <code>cleaned_data</code>; <code>suite2p_indices0</code> gives the corresponding original Suite2p IDs.</td></tr>
+          <tr><td><code>alignment.png</code> or <code>alignment_session_&lt;n&gt;.png</code></td><td>Alignment preview for the pair or for each moving session in a series.</td></tr>
+        </tbody></table></div>
+        <h3 id="matlab-example">Read the map in MATLAB</h3>
+        <pre><code>S = load('cellRegistered_manual.mat');
+M = S.cell_registered_struct.cell_to_index_map;
+matched = M(all(M &gt; 0, 2), :);
+sessions = S.session_names;</code></pre>
+        <p>Columns follow the selected session order. ROI indices start at 1 and zeros mark absent matches. In a pair export, rows after the reference ROI rows can represent moving-only ROIs.</p>
+      </article>
+
+      <article id="track2p" data-page>
+        <p class="breadcrumb">Documentation / Reference</p>
+        <h1>Track2p inputs</h1>
+        <h2 id="track2p-export">Export the aligned datasets</h2>
+        <p>In <strong>Alignment</strong>, choose <strong>Export Track2p Inputs</strong>. Cell Review uses the current transform and the sessions’ <code>Fall.mat</code> files to create reference and moving datasets for Track2p. In Track2p, select the two dataset directories and use input format <code>npy</code>.</p>
+        <h2 id="track2p-files">Files and numbering</h2>
+        <p>The export creates a <code>track2p_input_&lt;timestamp&gt;</code> folder with <code>reference</code> and <code>moving</code> datasets. Each contains a <code>data_npy/plane0</code> directory with the following files.</p>
+        <div class="table-wrap"><table><thead><tr><th>File</th><th>Contents</th></tr></thead><tbody>
+          <tr><td><code>fov.npy</code></td><td>Image in the reference field of view.</td></tr>
+          <tr><td><code>rois.npy</code></td><td>ROI masks in the same field of view.</td></tr>
+          <tr><td><code>F.npy</code></td><td>Raw fluorescence in the same ROI order as the masks.</td></tr>
+          <tr><td><code>roi_index_map.csv</code></td><td>Mapping back to the reviewed footprint and original Suite2p ROI indices.</td></tr>
+        </tbody></table></div>
+        <p><code>track2p_input.json</code> records the transform, dataset paths and counts. Moving masks entirely outside the field of view and their corresponding trace rows are omitted. Use <a href="#mat-export">MAT export</a> for manually confirmed pairs.</p>
+      </article>
+
+      <article id="roi-reference" data-page>
+        <p class="breadcrumb">Documentation / Reference</p>
+        <h1>ROI data and numbering</h1>
+        <h2 id="roi-filtering">Which ROIs are used?</h2>
+        <p>Cell Review retains Suite2p ROIs marked as cells in <code>iscell</code>, excluding merged child ROIs listed in <code>stat.imerge</code>. The merged ROI can be retained if it is marked as a cell. Excluding its children avoids counting the same merged footprint multiple times. The retained ROIs keep their original order.</p>
+        <h2 id="roi-rendering">Footprint view and image view</h2>
+        <p>Pixel positions come from <code>stat.xpix</code> and <code>stat.ypix</code>; weights come from <code>stat.lam</code>. In footprint-only mode each footprint is normalized to its own peak, and weights at least 50% of that peak contribute to the projection. The visible footprint, click target and outline use the same pixels. A mean-image view uses the full Suite2p ROI outline.</p>
+        <h2 id="roi-numbering">Footprint and Suite2p indices</h2>
+        <p>The GUI and MATLAB match map use 1-based footprint indices after filtering. Original Suite2p indices start at 0. Trace selection uses the original Suite2p row in <code>F</code>. Use the exported index map when joining the results to unfiltered Suite2p arrays.</p>
+        <h2 id="roi-coordinates">Transform coordinates</h2>
+        <p>The transform maps the moving image into the fixed coordinate system. The origin is the upper-left image boundary; the first pixel center is at <code>(0.5, 0.5)</code>. Images use linear interpolation and masks use nearest-neighbor interpolation.</p>
+      </article>
+
+      <article id="faq" data-page>
+        <p class="breadcrumb">Documentation / Reference</p>
+        <h1>Frequently asked questions</h1>
+        <h2 id="faq-files">Do I also need ops.npy or footprints.mat?</h2>
+        <p><code>Fall.mat</code> supplies the session data for review and for Track2p export. For fluorescence and Track2p export, it must contain raw <code>F</code>.</p>
+        <h2 id="faq-contour">Why does a footprint look smaller than its ROI?</h2>
+        <p>The footprint-only view shows the high-weight region defined by the 50% peak cutoff. Switch to a mean-image display to inspect the full ROI contour. If several same-session ROIs overlap under a click, use the ROI selection list or click a region unique to the desired ROI.</p>
+        <h2 id="faq-undo">How do I undo a match?</h2>
+        <p>Right-click either white footprint to reopen that pair. For the latest review action, use <kbd>Ctrl</kbd>+<kbd>Z</kbd>.</p>
+        <h2 id="faq-progress">Which JSON should I reopen?</h2>
+        <p>Open <code>session.json</code> to resume the editable review from before finalization. Use <code>session_final.json</code> to inspect the finalized decisions.</p>
+        <h2 id="faq-zero">What does zero mean in the match map?</h2>
+        <p>The ROI has no confirmed match in that session. To extract rows present throughout the series, use <code>cell_to_index_map_complete</code> or retain only rows whose entries are all positive.</p>
+      </article>
+
+      <article id="development" data-page>
+        <p class="breadcrumb">Documentation / Reference</p>
+        <h1>Development</h1>
+        <h2 id="run-source">Run from source</h2>
+        <p>Download the matching source archive from the release. In its extracted source directory, use 64-bit CPython 3.13 on Windows.</p>
+        <pre><code>py -3.13 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe src\app.py</code></pre>
+        <h2 id="build-release">Build the portable release</h2>
+        <pre><code>.\.venv\Scripts\python.exe -m pip install -r requirements-build.txt
+.\.venv\Scripts\python.exe build_release.py</code></pre>
+        <p>The packaging script writes the Windows ZIP, corresponding source archive and checksums under <code>release/v0.2.0/</code>.</p>
+        <h2 id="redraw-preview">Redraw an alignment preview</h2>
+        <p>Use the saved progress and prepared session data to redraw the alignment.</p>
+        <pre><code>.\.venv\Scripts\python.exe src\preview.py "path\to\session.json" --output "alignment.png"</code></pre>
+        <h2 id="license">License and support</h2>
+        <p>Cell Review is licensed under <a href="https://github.com/xyy73722/Cell-Review/blob/main/LICENSE">GPL-3.0-only</a>. Releases include the corresponding application source and third-party license notices. Report reproducible issues on the <a href="https://github.com/xyy73722/Cell-Review/issues">GitHub issue tracker</a>.</p>
+      </article>
+
+      <article id="changelog" data-page>
+        <p class="breadcrumb">Documentation / Reference</p>
+        <h1>Changelog</h1>
+        <h2 id="v0-2-0">v0.2.0 · Multi-session review</h2>
+        <p>Keep Session 1 fixed and add recordings with <strong>Next Session…</strong>. Revisit earlier rounds, show hidden reference ROIs, resume either a pair or series, and export both the full and complete-match maps.</p>
+        <h2 id="v0-1-7">v0.1.7 · Track2p from Fall.mat</h2>
+        <p>Track2p export reads raw fluorescence directly from each session’s <code>Fall.mat</code> and writes <code>F.npy</code> in mask order.</p>
+        <h2 id="v0-1-6">v0.1.6 · Single-file loading</h2>
+        <p>Load mean images and ROI footprints from one Suite2p <code>Fall.mat</code> per session.</p>
+        <h2 id="v0-1-5">v0.1.5 · Trace navigation</h2>
+        <p>Zoom and pan both raw fluorescence traces over a shared frame range.</p>
+        <h2 id="v0-1-4">v0.1.4 · Raw fluorescence traces</h2>
+        <p>Inspect red and green ROI traces and switch reference ROIs directly on the canvas.</p>
+        <h2 id="v0-1-3">v0.1.3 · Selected outlines and confirmation</h2>
+        <p>Animated ROI outlines and keyboard confirmation of suggested pairs.</p>
+        <h2 id="v0-1-2">v0.1.2 · Review status colors</h2>
+        <p>Color-coded Confirmed, Pending, Unmatched and Suggested rows.</p>
+        <h2 id="v0-1-1">v0.1.1 · Windows icon</h2>
+        <p>Shared executable and window icon, plus the first GitHub release with matching GPLv3 source.</p>
+        <h2 id="v0-1-0">v0.1.0 · Portable build</h2>
+        <p>Initial two-session alignment, manual review, progress save and CellReg-style MAT export.</p>
+      </article>
+      <footer class="content-footer"><a href="https://github.com/xyy73722/Cell-Review">Cell Review on GitHub</a><a href="#changelog">Version history</a></footer>
+    </main>
+    <aside class="toc" id="toc" aria-label="On this page" hidden></aside>
+  </div>
+  <dialog id="search-dialog" aria-labelledby="search-label">
+    <div class="search-box">
+      <label class="sr-only" id="search-label" for="search-input">Search documentation</label>
+      <span class="magnifier" aria-hidden="true"></span>
+      <input id="search-input" type="search" placeholder="Search documentation" autocomplete="off">
+      <form method="dialog"><button aria-label="Close search" title="Close search">Esc</button></form>
+    </div>
+    <p id="search-summary" aria-live="polite"></p>
+    <div id="search-results"></div>
+  </dialog>
+  <script>
+"use strict";
+
+const pages = Array.from(document.querySelectorAll("[data-page]"));
+const navigation = Array.from(document.querySelectorAll(".nav-link"));
+const sidebar = document.querySelector("#sidebar");
+const toc = document.querySelector("#toc");
+const menu = document.querySelector("#menu-toggle");
+const searchButton = document.querySelector("#search-open");
+const dialog = document.querySelector("#search-dialog");
+const search = document.querySelector("#search-input");
+const results = document.querySelector("#search-results");
+const summary = document.querySelector("#search-summary");
+
+function setMenu(open) {
+  sidebar.classList.toggle("is-open", open);
+  menu.setAttribute("aria-expanded", String(open));
+}
+
+function navigate() {
+  const target = document.getElementById(location.hash.slice(1));
+  const page = target?.closest("[data-page]") ?? pages[0];
+  for (const item of pages) item.hidden = item !== page;
+  for (const link of navigation) {
+    if (link.hash === "#" + page.id) link.setAttribute("aria-current", "page");
+    else link.removeAttribute("aria-current");
+  }
+  const title = page.querySelector("h1").textContent;
+  document.title = page.id === "home" ? "Cell Review Documentation" : title + " | Cell Review";
+  const label = document.createElement("strong");
+  label.textContent = "On this page";
+  const list = document.createElement("ul");
+  for (const heading of page.querySelectorAll("h2[id], h3[id]")) {
+    const item = document.createElement("li");
+    if (heading.tagName === "H3") item.className = "nested";
+    const link = document.createElement("a");
+    link.href = "#" + heading.id;
+    link.textContent = heading.textContent;
+    item.append(link);
+    list.append(item);
+  }
+  toc.replaceChildren(label, list);
+  toc.hidden = !list.children.length;
+  setMenu(false);
+  window.requestAnimationFrame(() => {
+    if (target && target !== page) target.scrollIntoView();
+    else window.scrollTo(0, 0);
+  });
+}
+
+const searchIndex = pages.flatMap(page => {
+  const title = page.querySelector("h1").textContent;
+  const entries = [{ id: page.id, title, section: title, body: "" }];
+  for (const node of page.children) {
+    if (node.matches("h2[id], h3[id]")) {
+      entries.push({ id: node.id, title: node.textContent, section: title, body: "" });
+    } else {
+      entries.at(-1).body += " " + node.textContent.trim().replace(/\s+/g, " ");
+    }
+  }
+  return entries;
+});
+
+function filterSearch() {
+  const terms = search.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+  results.replaceChildren();
+  if (!terms.length) {
+    summary.textContent = "Search page titles, features or file names.";
+    return;
+  }
+  const scored = searchIndex.map(entry => {
+    const title = entry.title.toLowerCase();
+    const body = (entry.section + " " + entry.body).toLowerCase();
+    const score = terms.every(term => title.includes(term) || body.includes(term))
+      ? 1 + 5 * terms.filter(term => title.includes(term)).length
+      : 0;
+    return { entry, score };
+  }).filter(item => item.score).sort((a, b) => b.score - a.score).slice(0, 10);
+  summary.textContent = scored.length ? scored.length + " matching sections" : "No matching sections.";
+  for (const { entry } of scored) {
+    const link = document.createElement("a");
+    link.className = "search-result";
+    link.href = "#" + entry.id;
+    const title = document.createElement("strong");
+    title.textContent = entry.title;
+    const context = document.createElement("small");
+    context.textContent = entry.section;
+    link.append(title, context);
+    link.addEventListener("click", () => {
+      dialog.close();
+      if (link.hash === location.hash) navigate();
+    });
+    results.append(link);
+  }
+}
+
+function openSearch() {
+  if (!dialog.open) dialog.showModal();
+  search.focus();
+  search.select();
+}
+
+function drawOverlay() {
+  const canvas = document.querySelector("#roi-preview");
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return;
+  const w = canvas.width;
+  const h = canvas.height;
+  const rng = (seed => () => {
+    seed = (seed * 1664525 + 1013904223) >>> 0;
+    return seed / 4294967296;
+  })(8913);
+  ctx.fillStyle = "#091712";
+  ctx.fillRect(0, 0, w, h);
+  ctx.strokeStyle = "#1a3029";
+  ctx.lineWidth = 1;
+  for (let x = 24; x < w; x += 28) {
+    ctx.beginPath();
+    ctx.moveTo(x, 16);
+    ctx.lineTo(x, h - 16);
+    ctx.stroke();
+  }
+  for (let y = 18; y < h; y += 28) {
+    ctx.beginPath();
+    ctx.moveTo(24, y);
+    ctx.lineTo(w - 24, y);
+    ctx.stroke();
+  }
+
+  function footprint(x, y, rx, ry, tilt, color) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(tilt);
+    for (let j = -ry; j <= ry; j += 2) {
+      for (let i = -rx; i <= rx; i += 2) {
+        const q = (i / rx) ** 2 + (j / ry) ** 2;
+        const noise = rng();
+        if (q < .93 + .27 * noise) {
+          const opacity = Math.min(1, .29 + (1 - q) * .49 + noise * .27);
+          ctx.fillStyle = "rgba(" + color + "," + opacity + ")";
+          ctx.fillRect(i, j, 2.4, 2.4);
+        }
+      }
+    }
+    ctx.restore();
+  }
+
+  for (let n = 0; n < 81; n++) {
+    const x = 42 + rng() * (w - 84);
+    const y = 34 + rng() * (h - 68);
+    if (Math.abs(x - 330) < 36 && Math.abs(y - 193) < 31) continue;
+    const rx = 4 + rng() * 7;
+    const ry = 5 + rng() * 9;
+    const tilt = rng() * Math.PI;
+    ctx.globalCompositeOperation = "lighter";
+    footprint(x, y, rx, ry, tilt, "200,35,32");
+    if (rng() > .13) footprint(x + 12 * (rng() - .48), y + 8 * (rng() - .5), rx, ry, tilt, "38,187,90");
+  }
+  ctx.globalCompositeOperation = "source-over";
+  footprint(330, 193, 12, 21, .49, "235,245,236");
+  ctx.strokeStyle = "#f6fdf8";
+  ctx.lineWidth = 1.6;
+  ctx.setLineDash([5, 4]);
+  ctx.beginPath();
+  ctx.ellipse(330, 193, 17, 26, .49, 0, 2 * Math.PI);
+  ctx.stroke();
+}
+
+document.documentElement.classList.add("js");
+menu.hidden = false;
+searchButton.hidden = false;
+menu.addEventListener("click", () => setMenu(menu.getAttribute("aria-expanded") !== "true"));
+searchButton.addEventListener("click", openSearch);
+search.addEventListener("input", filterSearch);
+dialog.addEventListener("click", event => {
+  if (event.target === dialog) {
+    const rect = dialog.getBoundingClientRect();
+    if (event.clientX < rect.left || event.clientX > rect.right ||
+        event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
+  }
+});
+document.addEventListener("keydown", event => {
+  if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
+    event.preventDefault();
+    openSearch();
+  } else if (dialog.open && event.key === "Enter" && document.activeElement === search) {
+    results.querySelector("a")?.click();
+  }
+});
+window.addEventListener("hashchange", navigate);
+document.querySelector(".skip-link").addEventListener("click", event => {
+  event.preventDefault();
+  document.querySelector("#content").focus();
+});
+filterSearch();
+navigate();
+drawOverlay();
+
+  </script>
+</body>
+</html>
