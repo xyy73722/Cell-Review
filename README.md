@@ -37,6 +37,8 @@ For this example, choose `input/day1` as the fixed reference and `input/day4` as
 
 The footprint view uses each selected ROI’s `stat.xpix`, `stat.ypix` and `stat.lam` from `Fall.mat`. ROI order follows the original Suite2p indices after cell filtering and exclusion of merged child ROIs.
 
+To confirm suggestions together, click **Suggest Matches** and then **Confirm Suggested Matches**. This accepts visible, non-conflicting pairs in the current session. Use **Ctrl+Z** in Pair Review to undo the batch.
+
 To share the app, send the original release ZIP. Once the app has been used, the extracted directory can contain session data and personal settings.
 
 ## Review three or more sessions
@@ -72,7 +74,7 @@ To build the Windows ZIP and the matching source archive:
 .\.venv\Scripts\python.exe build_release.py
 ```
 
-The artifacts and SHA-256 checksums are written to `release/v0.2.0/`. `src/preview.py` redraws an exported alignment from its saved progress and prepared session data:
+The artifacts and SHA-256 checksums are written to `release/v0.2.1/`. `src/preview.py` redraws an exported alignment from its saved progress and prepared session data:
 
 ```powershell
 .\.venv\Scripts\python.exe src\preview.py "path\to\session.json" --output "alignment.png"

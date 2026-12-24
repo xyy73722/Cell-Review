@@ -10,7 +10,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from zipfile import ZIP_DEFLATED, ZipFile
 
-VERSION = "0.2.0"
+VERSION = "0.2.1"
 NAME = "Cell Review"
 MODULES = ("app", "canvas", "model", "paths", "prepare_data", "preview", "series", "session_picker", "traces")
 PUBLIC_FILES = ("README.md", "CHANGELOG.md", "LICENSE", "LGPL-3.0.txt", "THIRD_PARTY.md", ".gitignore",

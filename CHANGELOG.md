@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.2.1 — Confirm suggested matches in one click
+
+- In **Pair Review**, click **Suggest Matches**, then **Confirm Suggested Matches** to accept all visible, non-conflicting suggestions in the current session. This also works with suggestions loaded from CellReg.
+- The accepted pairs turn white on the overlay and appear as **Confirmed** in the table. If two visible suggestions claim the same moving ROI, both stay available for individual review.
+- Press **Ctrl+Z** in Pair Review to undo the whole batch, or right-click a white ROI to reopen just that pair.
+
 ## v0.2.0 — Multi-session review
 
 - Keep Session 1 fixed and choose **Next Session…** to align each additional session independently. The app saves the series when you add a session and marks unconfirmed ROIs in the preceding round as unmatched.
