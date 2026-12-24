@@ -4,6 +4,7 @@ import argparse
 import copy
 import json
 import sys
+from collections import Counter
 from pathlib import Path
 
 from PyQt5 import QtCore as C, QtGui as G, QtWidgets as W
@@ -429,6 +430,9 @@ class Window(W.QMainWindow):
         if not cellreg_btn.isEnabled():
             cellreg_btn.setToolTip(self.data.meta.get('cellreg_error') or 'No CellReg matches found for this pair.')
         controls.addLayout(row(button('Suggest Matches', self.generate), cellreg_btn))
+        self.confirm_suggested_btn = button('Confirm Suggested Matches', self.confirm_suggested)
+        self.confirm_suggested_btn.setToolTip('Confirm visible suggestions in this session. Ctrl+Z undoes the batch.')
+        controls.addWidget(self.confirm_suggested_btn)
         self.table = W.QTableWidget(self.data.ref.n, 3)
         self.table.setHorizontalHeaderLabels(['Reference ROI','Moving ROI','Status'])
         self.table.setItemDelegateForColumn(2, ReviewStatusDelegate(self.table))
@@ -777,6 +781,8 @@ class Window(W.QMainWindow):
         self.refresh_selected()
 
     def refresh_selected(self):
+        self.confirm_suggested_btn.setEnabled(any(
+            str(r) in self.proposals and str(r) not in self.reviews for r in self.layers.reference_ids))
         if self.ref_id is None:
             self.pick_hint.setText('No continuous reference ROIs. Select Show Hidden Reference ROIs to review others.')
             for widget in (self.accept_btn, self.absent_btn, self.reopen_btn, self.mov_spin, self.restart_pick):
@@ -831,6 +837,23 @@ class Window(W.QMainWindow):
         if self.accept_btn.isEnabled():
             self.decide('accepted')
 
+    def confirm_suggested(self):
+        visible = {str(r): self.proposals[str(r)] for r in self.layers.reference_ids
+                   if str(r) in self.proposals and str(r) not in self.reviews}
+        available = self.available(visible)
+        owners = Counter(available.values())
+        accepted = {key: {'status': 'accepted', 'moving': mov} for key, mov in available.items()
+                    if owners[mov] == 1}
+        if accepted:
+            reviews = {**self.reviews, **accepted}
+            claimed = {item['moving'] for item in accepted.values()}
+            remaining = {k: m for k, m in self.proposals.items() if m not in claimed}
+            self.apply_review(reviews, remaining)
+        message = f'Confirmed {len(accepted)} suggested matches.'
+        if len(visible) > len(accepted):
+            message += f' Skipped {len(visible) - len(accepted)} conflicting suggestions.'
+        self.status(message)
+
     def eventFilter(self, watched, event):
         if (event.type() == C.QEvent.KeyPress and watched is self.table
                 and event.key() in (C.Qt.Key_Return, C.Qt.Key_Enter)
@@ -872,7 +895,10 @@ class Window(W.QMainWindow):
         self.pick_step = 'red'
         self.mark_dirty()
         self.refresh_list()
-        self.status('Review action undone.' if self.ref_id is None else f'Review action undone for reference ROI #{self.ref_id+1}.')
+        if len(old_reviews) > 1:
+            self.status(f'Review action undone for {len(old_reviews)} reference ROIs.')
+        else:
+            self.status('Review action undone.' if self.ref_id is None else f'Review action undone for reference ROI #{self.ref_id+1}.')
 
     def apply_review(self, reviews, proposals):
         old_reviews = {k: self.reviews.get(k) for k in self.reviews.keys() | reviews.keys()
